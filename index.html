@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista SONOR - Oques Grasses</title>
+    <style>
+        /* ESTILS GENERALS I DE REVISTA */
+        :root {
+            --primary-color: #e63946; /* Vermell revista */
+            --text-color: #1d3557;
+            --bg-color: #f1faee;
+            --accent: #457b9d;
+            --spotify-green: #1DB954;
+            --canva-blue: #00C4CC;
+        }
+
+        body {
+            font-family: 'Georgia', serif; /* Tipografia clàssica de premsa */
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* CAPÇALERA REVISTA */
+        header {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .magazine-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .magazine-meta {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* CONTINGUT DE L'ARTICLE */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .subtitle {
+            font-family: sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .highlight-box {
+            background-color: var(--bg-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* ESTILS DEL QÜESTIONARI (QUIZ) */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #eef2f5;
+            border-radius: 8px;
+            font-family: sans-serif;
+        }
+
+        .quiz-header {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .question-block {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        button.action-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        button.action-btn:hover {
+            background-color: #c92a35;
+        }
+
+        #result-area {
+            margin-top: 20px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* ESTILS DE L'ACTIVITAT CREATIVA */
+        .activity-section {
+            margin-top: 60px;
+            border: 3px dashed #333;
+            padding: 30px;
+            background-color: #fffbeb; /* Color crema tipus paper */
+            position: relative;
+        }
+
+        .activity-section::before {
+            content: "✂️ ACTIVITAT D'AULA";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #fffbeb;
+            padding: 0 10px;
+            font-weight: bold;
+            font-family: sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .step-card {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            background: #333;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .brand-spotify { color: var(--spotify-green); font-weight: bold; }
+        .brand-canva { color: var(--canva-blue); font-weight: bold; }
+
+        /* ESTILS PER ALS JOCS EXTRA */
+        .games-section {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            font-family: sans-serif;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .game-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .game-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px; /* Botons rodons */
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+            min-width: 220px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .game-link:hover {
+            background-color: #366080;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="magazine-title">REVISTA SONOR</h1>
+        <div class="magazine-meta">MÚSICA | CULTURA | ACTUALITAT</div>
+    </header>
+
+    <div class="container">
+        <!-- ARTICLE -->
+        <span style="background:var(--primary-color); color:white; padding:3px 8px; font-family:sans-serif; font-size:0.8rem; text-transform:uppercase;">Música en Català</span>
+        <h1>Oques Grasses rebenta la història: quatre Estadis Olímpics per dir adéu</h1>
+        <div class="subtitle">El grup d'Osona exhaureix totes les entrades per al seu comiat el 2026 i descarta ampliar noves dates.</div>
+        <div class="author">Per Redacció | 18 de novembre de 2025</div>
+
+        <p>Hi ha grups que omplen sales, grups que omplen pavellons i, després, hi ha <strong>Oques Grasses</strong>. El que ha passat aquesta setmana no té precedents en la música cantada en català: la banda liderada per Josep Montero ha penjat el cartell de <em>"tot venut"</em> per a les quatre dates consecutives a l'<strong>Estadi Olímpic Lluís Companys</strong>.</p>
+
+        <div class="highlight-box">
+            "La banda ha confirmat que no hi haurà cinquena data. El comiat serà aquest: exclusiu i monumental."
+        </div>
+
+        <h3>De la festa major a l'himne generacional</h3>
+        <p>La trajectòria d'Oques Grasses (nascuts el 2010) és l'exemple perfecte de l'evolució constant. Van començar sent els reis del "bon rotllo", amb un estil festiu que barrejava reggae i pop, ideal per a les nits d'estiu. Les seves lletres connectaven amb una joventut que volia viure "a tope amb la vida".</p>
+
+        <p>No obstant això, el gran salt va arribar amb la seva maduresa musical. Discos com <em>A tope amb la vida</em> o <em>La gent que estimo</em> van transformar la festa en emoció. Van introduir l'electrònica i van convertir cançons com "In the Night" en himnes. El 2026 marcarà el final d'aquesta etapa daurada amb un rècord històric: més de 200.000 persones acomiadant-los.</p>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
+
+        <!-- SECCIÓ DE PREGUNTES -->
+        <div class="quiz-section">
+            <h2 class="quiz-header">📝 Posa't a prova: Comprensió Lectora</h2>
+            <form id="quiz-form">
+                
+                <!-- TEST (5 Preguntes) -->
+                <h3>Part 1: Test (Tria la correcta)</h3>
+                
+                <div class="question-block">
+                    <span class="question-title">1. A quin recinte actuaran Oques Grasses per acomiadar-se?</span>
+                    <label><input type="radio" name="q1" value="a"> Al Palau Sant Jordi.</label>
+                    <label><input type="radio" name="q1" value="b"> A l'Estadi Olímpic Lluís Companys.</label>
+                    <label><input type="radio" name="q1" value="c"> Al Camp Nou.</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">2. Quantes dates han programat i exhaurit?</span>
+                    <label><input type="radio" name="q2" value="a"> Dues dates.</label>
+                    <label><input type="radio" name="q2" value="b"> Tres dates.</label>
+                    <label><input type="radio" name="q2" value="c"> Quatre dates.</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">3. Què ha confirmat la banda sobre afegir més concerts?</span>
+                    <label><input type="radio" name="q3" value="a"> Que descarten ampliar dates.</label>
+                    <label><input type="radio" name="q3" value="b"> Que faran una gira per tot Espanya.</label>
+                    <label><input type="radio" name="q3" value="c"> Que afegiran una cinquena data si els fans ho demanen.</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">4. D'on és originari el grup Oques Grasses?</span>
+                    <label><input type="radio" name="q4" value="a"> Del Barcelonès.</label>
+                    <label><input type="radio" name="q4" value="b"> Del Maresme.</label>
+                    <label><input type="radio" name="q4" value="c"> D'Osona.</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">5. Quin any està previst el gran comiat?</span>
+                    <label><input type="radio" name="q5" value="a"> El 2024.</label>
+                    <label><input type="radio" name="q5" value="b"> El 2025.</label>
+                    <label><input type="radio" name="q5" value="c"> El 2026.</label>
+                </div>
+
+                <!-- VERITAT O FALS (4 Preguntes) -->
+                <h3>Part 2: Veritat o Fals</h3>
+
+                <div class="question-block">
+                    <span class="question-title">6. Oques Grasses va començar fent música exclusivament electrònica i fosca.</span>
+                    <label><input type="radio" name="q6" value="v"> Veritat</label>
+                    <label><input type="radio" name="q6" value="f"> Fals</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">7. És la primera vegada que un grup en català omple 4 Estadis Olímpics seguits.</span>
+                    <label><input type="radio" name="q7" value="v"> Veritat</label>
+                    <label><input type="radio" name="q7" value="f"> Fals</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">8. El cantant i líder del grup es diu Josep Montero.</span>
+                    <label><input type="radio" name="q8" value="v"> Veritat</label>
+                    <label><input type="radio" name="q8" value="f"> Fals</label>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-title">9. "La gent que estimo" és un dels seus himnes més coneguts.</span>
+                    <label><input type="radio" name="q9" value="v"> Veritat</label>
+                    <label><input type="radio" name="q9" value="f"> Fals</label>
+                </div>
+
+                <button type="button" id="check-btn" class="action-btn">Comprovar Resultats</button>
+            </form>
+
+            <div id="result-area"></div>
+        </div>
+
+        <!-- SECCIÓ: JOCS (Moguda abans de l'activitat) -->
+        <div class="games-section">
+            <h2 style="margin-top:0; color: var(--text-color);">🎮 Zona de Jocs Extra</h2>
+            <p>Has acabat la feina? Posa't a prova amb aquests jocs interactius:</p>
+            <div class="game-container">
+                <!-- Link 1: Notes Musicals -->
+                <a href="https://es.educaplay.com/recursos-educativos/26646099-notes_oques_grasses.html" target="_blank" class="game-link">
+                    🎵 Joc de Notes
+                </a>
+                <!-- Link 2: Encreuat -->
+                <a href="https://es.educaplay.com/recursos-educativos/26646297-encreuat_oques_grasses.html" target="_blank" class="game-link">
+                    🧩 Mots Encreuats
+                </a>
+            </div>
+        </div>
+
+        <!-- SECCIÓ: ACTIVITAT (Ara al final) -->
+        <div class="activity-section">
+            <h2 style="margin-top:0;">🎧 Taller Creatiu: Les lletres d'Oques</h2>
+            <p>Posa en pràctica el que saps i la teva creativitat digital. Segueix els passos següents per completar l'activitat.</p>
+
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>Investigació a Spotify</strong><br>
+                    Obre l'app de <span class="brand-spotify">Spotify</span> (o busca a internet) i localitza el perfil d'Oques Grasses. Mira quines són les <strong>5 cançons més populars</strong> actualment al seu perfil.
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Selecció de Frases</strong><br>
+                    Escolta una mica de cada cançó o busca la lletra. Has de triar <strong>una frase que t'agradi</strong> o et cridi l'atenció de cadascuna de les 5 cançons.
+                    <br><em>Exemple: "La gent que estimo" -> "I que tot el que em passi sigui amb tu..."</em>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Disseny a Canva</strong><br>
+                    Obre <span class="brand-canva">Canva</span>. Crea un disseny nou (tipus "Pòster" o "Història d'Instagram").
+                    <ul>
+                        <li>Posa un títol bonic (Ex: "L'essència d'Oques Grasses").</li>
+                        <li>Escriu el títol de les 5 cançons.</li>
+                        <li>A sota de cada títol, escriu la frase que has triat.</li>
+                        <li>Decora-ho amb fotos del grup o colors vius.</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold; color: #e63946;">
+                        🚀 Al final de la classe, entrega el pòster amb format PDF a la tasca del Moodle.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('check-btn').addEventListener('click', function() {
+            // Respostes correctes
+            const answers = {
+                q1: 'b', // Estadi Olímpic
+                q2: 'c', // Quatre
+                q3: 'a', // Descarten ampliar
+                q4: 'c', // Osona
+                q5: 'c', // 2026
+                q6: 'f', // Fals (feien reggae/pop)
+                q7: 'v', // Veritat
+                q8: 'v', // Veritat
+                q9: 'v'  // Veritat
+            };
+
+            let score = 0;
+            let total = 9;
+            const form = document.forms['quiz-form'];
+            let allAnswered = true;
+
+            // Reiniciem estils
+            const blocks = document.querySelectorAll('.question-block');
+            blocks.forEach(b => b.style.background = "white");
+
+            for (let key in answers) {
+                let userVal = form[key].value;
+                
+                // Comprovem si l'usuari ha respost
+                if(!userVal) {
+                    allAnswered = false;
+                }
+
+                // Busquem el div pare per marcar-lo
+                let inputs = document.getElementsByName(key);
+                let parentBlock = inputs[0].parentElement.parentElement;
+
+                if (userVal === answers[key]) {
+                    score++;
+                    parentBlock.style.border = "2px solid green";
+                    parentBlock.style.backgroundColor = "#e6fffa";
+                } else {
+                    parentBlock.style.border = "2px solid red";
+                    parentBlock.style.backgroundColor = "#ffe6e6";
+                }
+            }
+
+            const resultArea = document.getElementById('result-area');
+            resultArea.style.display = 'block';
+
+            if (!allAnswered) {
+                resultArea.innerHTML = `<span style="color:orange;">⚠️ Has deixat preguntes sense respondre!</span><br>La teva puntuació actual és: ${score} / ${total}`;
+            } else {
+                if (score === total) {
+                    resultArea.innerHTML = `🎉 Excel·lent! Has encertat ${score} de ${total}!`;
+                    resultArea.style.color = "green";
+                } else if (score >= 5) {
+                    resultArea.innerHTML = `👍 Molt bé! Has tret un ${score} de ${total}.`;
+                    resultArea.style.color = "#333";
+                } else {
+                    resultArea.innerHTML = `📚 Torna a llegir l'article. Has tret un ${score} de ${total}.`;
+                    resultArea.style.color = "red";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
